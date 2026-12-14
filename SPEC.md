@@ -33,6 +33,7 @@ precision decimals, internationalization.
 ├── .dockerignore
 ├── Makefile                  run, test, coverage, docker targets
 ├── .github/workflows/ci.yml  tests for both layers on every push
+├── AGENTS.md                 review rubric Codex uses for the pre-commit logic review
 ├── README.md
 ├── PROMPTS.md                the prompts used to build this
 └── SPEC.md                   this file
@@ -219,7 +220,8 @@ Works with Docker Desktop or Colima (`colima start` first). A `.dockerignore` ke
 5. API reference: endpoints, curl examples for a success, a 400 and a 422.
 6. Design decisions and assumptions (the choices in this spec and why).
 7. What I'd add with more time.
-8. AI usage: link to `PROMPTS.md`.
+8. AI usage: how it was built (spec first, milestones, Codex logic review before each commit) and a link to
+   `PROMPTS.md`.
 
 ## Working agreement
 
@@ -227,6 +229,11 @@ Works with Docker Desktop or Colima (`colima start` first). A `.dockerignore` ke
   reducer + tests → UI + tests → Docker → CI → README.
 - Idiomatic code: `gofmt`/`go vet` clean; ESLint + `tsc --noEmit` clean.
 - Nothing is done until its tests pass.
+- Logic review before every commit: once tests and linters pass, run `codex review --uncommitted` (Codex reads its
+  rubric from `AGENTS.md`). Fix every confirmed finding, add a test for each bug fixed, and review again. At most two
+  review rounds per commit: if findings remain after the second, stop and report them instead of looping. Don't change
+  correct code to satisfy a false positive; note it and why it was dismissed in the commit body. If Codex is
+  unavailable or fails, use the `logic-reviewer` subagent instead.
 
 ## Definition of done
 

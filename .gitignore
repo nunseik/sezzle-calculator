@@ -1,0 +1,6 @@
+# Coverage and build output
+backend/coverage.out
+backend/coverage.html
+frontend/coverage/
+bin/
+.DS_Store
