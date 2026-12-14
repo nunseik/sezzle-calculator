@@ -1,4 +1,167 @@
+:root {
+  --bg: #e9edf1;
+  --body: #1f2933;
+  --screen: #10171d;
+  --screen-text: #f5f7fa;
+  --screen-muted: #9aa5b1;
+  --key: #323f4b;
+  --key-function: #52606d;
+  --key-operator: #f0a020;
+  --key-equals: #3ebd93;
+  --key-text: #f5f7fa;
+  --focus: #63b3ed;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+
+#root {
+  width: 100%;
+  max-width: 360px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.calculator {
+  padding: 16px;
+  background: var(--body);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 25%);
+}
+
+.display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 112px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--screen);
+  border-radius: 12px;
+  text-align: right;
+  transition: opacity 0.2s;
+}
+
+.display.busy {
+  opacity: 0.6;
+}
+
+.expression {
+  min-height: 1.4em;
+  color: var(--screen-muted);
+  font-size: 1rem;
+}
+
+.value {
+  color: var(--screen-text);
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.value.long {
+  font-size: 1.6rem;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  min-width: 44px;
+  min-height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--key-text);
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: filter 0.1s;
+}
+
+.key:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.key:active:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.key:disabled {
+  cursor: progress;
+}
+
+.key.function {
+  background: var(--key-function);
+}
+
+.key.operator {
+  background: var(--key-operator);
+  color: var(--body);
+}
+
+.key.equals {
+  background: var(--key-equals);
+  color: var(--body);
+}
+
+.key.wide {
+  grid-column: span 2;
+}
+
+.key.tall {
+  grid-row: span 2;
+}
+
+/* Phones: the calculator fills the width. */
+@media (max-width: 400px) {
+  body {
+    align-items: stretch;
+  }
+
+  #root {
+    max-width: none;
+  }
+
+  .calculator {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .keypad {
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
 }
