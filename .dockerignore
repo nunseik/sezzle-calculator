@@ -1,0 +1,10 @@
+# Keep the build context small and free of local artifacts.
+.git
+.github
+**/node_modules
+**/.DS_Store
+frontend/dist
+frontend/coverage
+backend/coverage.out
+backend/coverage.html
+bin

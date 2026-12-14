@@ -1,4 +1,4 @@
-.PHONY: install run run-backend run-frontend test test-backend test-frontend lint coverage
+.PHONY: install run run-backend run-frontend test test-backend test-frontend lint coverage docker-build docker-run
 
 install:
 	cd frontend && npm ci
@@ -29,3 +29,9 @@ lint:
 coverage:
 	cd backend && go test -coverprofile=coverage.out ./... && go tool cover -html=coverage.out -o coverage.html
 	cd frontend && npm run coverage
+
+docker-build:
+	docker build -t calculator .
+
+docker-run:
+	docker run --rm -p 8080:8080 calculator
